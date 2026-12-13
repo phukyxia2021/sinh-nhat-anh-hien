@@ -1,10 +1,26 @@
 import { generateBirthdayWish, getHealthStatus } from "./_lib/gemini-birthday.mjs";
 
+const ALLOWED_ORIGINS = new Set([
+  "https://sn-anh-hien.vercel.app",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000"
+]);
+
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origin = typeof req.headers?.origin === "string" ? req.headers.origin : "";
+  const isAllowedOrigin = !origin || ALLOWED_ORIGINS.has(origin);
+
+  res.setHeader("Vary", "Origin");
+  if (origin && isAllowedOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
+
+  if (!isAllowedOrigin) {
+    return res.status(403).json({ ok: false, error: "Origin not allowed." });
+  }
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
