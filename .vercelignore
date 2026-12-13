@@ -1,0 +1,6 @@
+.env
+.env.*
+dev-server.mjs
+netlify/
+netlify.toml
+README.md

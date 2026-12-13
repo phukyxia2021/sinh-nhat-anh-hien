@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060918" />
+  <title>Happy Birthday Anh Nguyễn Đức Hiển | Giám đốc FHM.EMU</title>
+  <meta name="description" content="Chúc mừng sinh nhật Anh Nguyễn Đức Hiển - Giám đốc đơn vị FHM.EMU. Chúc sếp tuổi mới tràn đầy năng lượng, tiên phong ứng dụng AI dẫn dắt FHM.EMU chinh phục thị trường Mỹ & châu Âu!" />
+  <meta property="og:title" content="🎂 Happy Birthday Anh Nguyễn Đức Hiển — Giám đốc FHM.EMU" />
+  <meta property="og:description" content="Phiên bản AI đặc biệt chúc mừng sinh nhật Sếp Nguyễn Đức Hiển từ tập thể FHM.EMU!" />
+  <meta property="og:image" content="anh_hien.jpg" />
+
+  <!-- Google Fonts với hỗ trợ tiếng Việt hoàn hảo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Nhạc nền chính thức: Happy Birthday Remix.mp3 trong thư mục dự án -->
+  <audio id="bg-music" preload="auto" loop playsinline>
+    <source src="Happy%20Birthday%20Remix.mp3" type="audio/mpeg" />
+    <source src="Happy Birthday Remix.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Canvas nền Neural AI + Pháo hoa / Confetti -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Màn hình chào / Khởi chạy AI (Tối ưu cho thao tác chạm trên điện thoại & bật âm thanh) -->
+  <div id="launch-overlay" class="launch-overlay" role="dialog" aria-modal="true" aria-labelledby="launch-title">
+    <div class="launch-card">
+      <div class="launch-badge">
+        <span class="pulse-dot"></span>
+        <span>FHM.EMU • AI BIRTHDAY ENGINE</span>
+      </div>
+
+      <div class="launch-avatar-wrap">
+        <div class="launch-avatar-ring"></div>
+        <img src="anh_hien.jpg" alt="Anh Nguyễn Đức Hiển" class="launch-avatar" />
+      </div>
+
+      <p class="launch-eyebrow">SPECIAL RELEASE FOR OUR DIRECTOR</p>
+      <h1 id="launch-title" class="launch-title">
+        Anh Nguyễn Đức Hiển
+      </h1>
+      <p class="launch-role">Giám đốc đơn vị <strong>FHM.EMU</strong></p>
+
+      <div class="launch-code-preview" aria-hidden="true">
+        <code><span class="c-kw">await</span> ai_engine.<span class="c-fn">celebrate</span>(<span class="c-str">"Anh Hiển"</span>, [<span class="c-str">"US"</span>, <span class="c-str">"EU"</span>])</code>
+      </div>
+
+      <button id="btn-launch" class="btn-primary btn-launch" type="button">
+        <span class="btn-sparkle">🔥</span>
+        <span>Bật Nhạc EDM &amp; Mở Tiệc Ngay!</span>
+      </button>
+      <p class="launch-hint">🎧 Chạm để lên nhạc EDM Happy Birthday cực cháy &amp; pháo hoa mỗi 5s</p>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng nổi phía trên -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span class="brand-code">FHM.EMU</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">AI Club Party</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-fireworks" class="icon-btn" type="button" title="Bắn pháo hoa ngay (Tự động mỗi 5s)" aria-label="Bắn pháo hoa chúc mừng">
+          🎆 <span class="btn-label-sm">Pháo hoa (5s)</span>
+        </button>
+        <button id="btn-music" class="icon-btn" type="button" aria-pressed="false" title="Bật / Tắt nhạc Happy Birthday Remix Vũ Trường" aria-label="Bật hoặc tắt nhạc vũ trường">
+          <span id="music-icon">🔇</span> <span id="music-label" class="btn-label-sm">EDM Remix</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO SECTION: Hiển thị trọn vẹn ảnh sếp + Hiệu ứng Hologram AI -->
+    <section class="hero-section" aria-label="Giới thiệu chúc mừng sinh nhật">
+      <div class="hero-grid">
+        <!-- Cột thông tin & Lời chào -->
+        <div class="hero-content">
+          <div class="ai-status-pill">
+            <span class="status-indicator"></span>
+            <span>AI-POWERED LEADER • US &amp; EUROPE DELIVERY</span>
+          </div>
+
+          <h2 class="hero-greeting">
+            <span class="gradient-text-warm">HAPPY BIRTHDAY</span>
+            <span class="hero-name">Sếp Nguyễn Đức Hiển</span>
+          </h2>
+
+          <p class="hero-subtitle">
+            Giám đốc đơn vị <span class="highlight-badge">FHM.EMU</span> — Người thuyền trưởng bản lĩnh, đam mê ứng dụng <strong>AI</strong> trong công việc, dẫn dắt đội ngũ sản xuất phần mềm chất lượng cao chinh phục thị trường <strong>Mỹ &amp; châu Âu</strong>!
+          </p>
+
+          <!-- Các tag đặc trưng của sếp -->
+          <div class="trait-chips" aria-label="Đặc điểm nổi bật">
+            <span class="trait-chip">🤖 AI-First Workflow</span>
+            <span class="trait-chip">🇺🇸🇪🇺 US &amp; Europe Markets</span>
+            <span class="trait-chip">💻 Software Excellence</span>
+            <span class="trait-chip">🧡 Tinh thần FHM.EMU</span>
+          </div>
+
+          <!-- Thư ngỏ ngắn gọn ấm áp -->
+          <div class="hero-message-card">
+            <div class="quote-header">
+              <span class="quote-icon">💌</span>
+              <span class="quote-from">Từ tập thể anh chị em FHM.EMU</span>
+            </div>
+            <p class="quote-body">
+              Nhân ngày đặc biệt của Anh, đại gia đình <strong>FHM.EMU</strong> kính chúc Anh tuổi mới thật nhiều sức khỏe, giữ vững nguồn năng lượng tích cực và ngọn lửa đam mê công nghệ. Chúc mọi "prompt" chiến lược của Anh đều cho ra kết quả bứt phá, mọi sản phẩm phần mềm gửi tới khách hàng Mỹ &amp; châu Âu đều <em>Zero Bug – On Time – Vượt KPI</em>!
+            </p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#ai-copilot" class="btn-primary">
+              <span>🤖 Hỏi AI chúc Sếp</span>
+            </a>
+            <a href="#cake-section" class="btn-secondary">
+              <span>🎂 Thổi nến ước nguyện</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột Khung Ảnh Hologram 3D -->
+        <div class="hero-portrait-col">
+          <div id="tilt-card" class="portrait-frame">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-hud-top">
+              <span class="hud-tag">ID: DIRECTOR_FHM.EMU</span>
+              <span class="hud-tag hud-tag-accent">AI × US/EU</span>
+            </div>
+            <div class="portrait-img-wrapper">
+              <img
+                src="anh_hien.jpg"
+                alt="Chúc mừng sinh nhật Anh Nguyễn Đức Hiển - Giám đốc đơn vị FHM.EMU"
+                class="portrait-img"
+              />
+              <div class="portrait-vignette" aria-hidden="true"></div>
+              <div class="portrait-shimmer" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-hud-bottom">
+              <div class="hud-metric">
+                <span class="hud-label">UNIT</span>
+                <span class="hud-val">FHM.EMU</span>
+              </div>
+              <div class="hud-metric">
+                <span class="hud-label">MARKETS</span>
+                <span class="hud-val">US &amp; EU</span>
+              </div>
+              <div class="hud-metric">
+                <span class="hud-label">LOVE</span>
+                <span class="hud-val">100% 🧡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: XIA-GEHIHI / TRỢ LÝ AI CHÚC MỪNG SINH NHẬT -->
+    <section id="ai-copilot" class="ai-section" aria-label="Trợ lý AI tạo lời chúc">
+      <div class="section-header">
+        <span class="section-tag">// FHM.EMU_GENERATIVE_AI</span>
+        <h3 class="section-title">Xia-Gehihi • Trợ Lý AI Mừng Sinh Nhật</h3>
+      </div>
+
+      <div class="ai-chat-window">
+        <div class="ai-window-header">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+          <div class="ai-model-selector">
+            <span class="model-spark">✦</span>
+            <span>Model: <strong id="ai-model-name">XiaPK1 × Gehihi AI</strong></span>
+          </div>
+          <div class="ai-header-actions">
+            <span id="ai-latency" class="ai-latency" title="Trạng thái kết nối AI">⚡ AI Ready</span>
+            <button id="btn-clear-chat" type="button" class="ai-reset-btn" title="Làm mới cuộc trò chuyện" aria-label="Làm mới cuộc trò chuyện">
+              ↻ Mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Vùng hiển thị hội thoại AI -->
+        <div id="ai-chat-body" class="ai-chat-body" aria-live="polite">
+          <div class="chat-msg chat-ai">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">
+              <div class="chat-text">Xin chào! Mình là <strong>Xia-Gehihi</strong> của đại gia đình <strong>FHM.EMU</strong>. Hãy chọn nhanh một chủ đề bên dưới hoặc nhập tên bạn / ý tưởng bất kỳ <em>(VD: "Team US chúc Sếp thắng lớn", "Làm thơ công nghệ tặng Anh Hiển")</em> để mình sáng tác lời chúc độc bản nhé! ✨</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gợi ý Prompt chạm nhanh trên điện thoại -->
+        <div class="prompt-chips-wrap">
+          <p class="prompt-label">💡 Chạm chọn nhanh Prompt:</p>
+          <div class="prompt-chips">
+            <button type="button" class="prompt-chip" data-prompt="vision">
+              🤖 Lời chúc AI-First Leader
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="code">
+              💻 Review "Source Code" tuổi mới
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="poem">
+              🎵 Xuất thơ AI tặng Anh Hiển
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô nhập Prompt tùy chỉnh -->
+        <form id="ai-prompt-form" class="ai-input-bar">
+          <input
+            type="text"
+            id="ai-custom-input"
+            class="ai-input"
+            maxlength="500"
+            placeholder="Nhập yêu cầu chúc Sếp Hiển..."
+            autocomplete="off"
+          />
+          <button id="ai-send-btn" type="submit" class="ai-send-btn" aria-label="Gửi câu lệnh AI">
+            <span>Gửi ✦</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION: TERMINAL DEPLOY TUỔI MỚI & BÁNH SINH NHẬT TƯƠNG TÁC -->
+    <section id="cake-section" class="dual-interactive-section" aria-label="Terminal lập trình và Bánh sinh nhật">
+      <div class="dual-grid">
+        <!-- Khối Terminal Lập Trình -->
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span class="terminal-title">bash — deploy-fhm-emu.sh</span>
+          </div>
+          <div class="terminal-body">
+            <pre class="code-block"><code><span class="c-comment">// Cấu hình phiên bản tuổi mới Sếp Hiển</span>
+<span class="c-kw">const</span> <span class="c-var">director</span> = {
+  fullName: <span class="c-str">"Nguyễn Đức Hiển"</span>,
+  unit: <span class="c-str">"FHM.EMU"</span>,
+  markets: [<span class="c-str">"USA 🇺🇸"</span>, <span class="c-str">"Europe 🇪🇺"</span>],
+  passion: [<span class="c-str">"Software Engineering"</span>, <span class="c-str">"AI Agents"</span>],
+  bugsAllowed: <span class="c-num">0</span>,
+  happiness: <span class="c-num">Infinity</span>
+};</code></pre>
+            <div id="terminal-logs" class="terminal-logs" aria-live="polite">
+              <div class="log-line"><span class="log-ok">✔</span> Loaded FHM.EMU team gratitude... 100%</div>
+              <div class="log-line"><span class="log-ok">✔</span> AI Coding &amp; Prompt Copilot... ENABLED</div>
+              <div class="log-line"><span class="log-info">ℹ</span> Ready to ship US &amp; EU celebration!</div>
+            </div>
+            <button id="btn-run-deploy" type="button" class="btn-terminal">
+              <span>▶ Run Production Deploy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Khối Bánh Sinh Nhật & Thổi Nến -->
+        <div class="cake-card">
+          <span class="section-tag">// MAKE_A_WISH()</span>
+          <h3 class="cake-title">Thổi Nến Mừng Tuổi Mới</h3>
+          <p id="cake-instruction" class="cake-subtitle">
+            Chạm vào ngọn nến hoặc bấm nút bên dưới để thổi nến &amp; kích hoạt pháo hoa đại tiệc!
+          </p>
+
+          <!-- Bánh kem CSS sống động -->
+          <div id="cake-stage" class="cake-stage" role="button" tabindex="0" aria-label="Bánh sinh nhật - Chạm để thổi nến">
+            <div class="candles-row">
+              <div class="candle">
+                <div class="flame" data-flame></div>
+                <div class="smoke" data-smoke></div>
+              </div>
+              <div class="candle candle-center">
+                <div class="flame" data-flame></div>
+                <div class="smoke" data-smoke></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-flame></div>
+                <div class="smoke" data-smoke></div>
+              </div>
+            </div>
+            <div class="cake-top-tier">
+              <div class="cake-icing"></div>
+              <span class="cake-badge-text">FHM.EMU</span>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="cake-icing-bottom"></div>
+              <span class="cake-name-text">ANH HIỂN</span>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div id="wish-unlocked" class="wish-unlocked" hidden>
+            🎉 <strong>Chúc mừng Sinh Nhật Anh Nguyễn Đức Hiển!</strong> Chúc Sếp tuổi mới sức khỏe dồi dào, AI đồng hành đắc lực, FHM.EMU bứt phá rực rỡ tại Mỹ &amp; châu Âu!
+          </div>
+
+          <div class="cake-actions">
+            <button id="btn-blow-candle" type="button" class="btn-primary btn-blow">
+              <span>💨 Thổi Nến &amp; Mở Đại Tiệc</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-main">
+      Crafted with 🧡 &amp; 🤖 AI for <strong>Anh Nguyễn Đức Hiển</strong> — Giám đốc <strong>FHM.EMU</strong>
+    </p>
+    <p class="footer-sub">FPT Software • US &amp; Europe Software Excellence • Happy Birthday!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "sinh-nhat-anh-hien-fhm-emu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thiệp chúc mừng sinh nhật AI tương tác dành tặng Anh Nguyễn Đức Hiển - Giám đốc FHM.EMU",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
